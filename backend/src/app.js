@@ -1,6 +1,7 @@
 import cors from "cors";
 import express from "express";
 import { errorHandler, notFound } from "./middleware/errors.js";
+import authRoutes from "./routes/auth.js";
 
 const app = express();
 
@@ -12,6 +13,8 @@ app.use(cors({ origin: process.env.CLIENT_URL }));
 app.use(express.json({ limit: "100kb" }));
 
 app.get("/api/health", (req, res) => res.json({ ok: true }));
+
+app.use("/api/auth", authRoutes);
 
 app.use(notFound);
 app.use(errorHandler);
