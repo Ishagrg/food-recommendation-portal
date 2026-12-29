@@ -20,6 +20,3 @@ export const ALLERGENS = [
   "soy",
   "sulphites",
 ];
-
-// Used by the seed script to place the sample restaurants.
-export const CITY = { name: "Kathmandu", lat: 27.7103, lng: 85.3222 };

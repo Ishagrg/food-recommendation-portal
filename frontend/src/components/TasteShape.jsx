@@ -3,7 +3,7 @@ import { TASTES } from "../config.js";
 import { useAnimatedTastes } from "./useAnimatedTastes.js";
 
 // The drawing area is 200 x 200 with the middle at (0, 0).
-const SMALLEST = 14; // so a taste of 0 is still a visible dot
+const SMALLEST = 22; // so a taste of 0 is still a visible dot
 const LARGEST = 92;
 
 // The direction each taste points to: up, right, down, left.
