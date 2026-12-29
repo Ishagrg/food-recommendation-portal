@@ -9,7 +9,10 @@
   "scripts": {
     "dev": "node --watch src/server.js",
     "start": "node src/server.js",
-    "demo": "CLIENT_URL=http://localhost:5180 node scripts/demo.js"
+    "demo": "CLIENT_URL=http://localhost:5180 node scripts/demo.js",
+    "seed": "node scripts/seed.js",
+    "seed:remove": "node scripts/seed.js --remove",
+    "approve": "node scripts/approveRestaurant.js"
   },
   "dependencies": {
     "bcrypt": "^6.0.0",
