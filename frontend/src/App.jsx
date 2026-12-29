@@ -7,6 +7,8 @@ import DashboardPage from "./pages/restaurant/DashboardPage.jsx";
 import DishFormPage from "./pages/restaurant/DishFormPage.jsx";
 import ProfilePage from "./pages/restaurant/ProfilePage.jsx";
 import DiscoverPage from "./pages/user/DiscoverPage.jsx";
+import DishPage from "./pages/user/DishPage.jsx";
+import FavouritesPage from "./pages/user/FavouritesPage.jsx";
 import TastePage from "./pages/user/TastePage.jsx";
 
 export default function App() {
@@ -18,6 +20,8 @@ export default function App() {
 
         <Route element={<RequireRole role="user" />}>
           <Route path="/discover" element={<DiscoverPage />} />
+          <Route path="/favourites" element={<FavouritesPage />} />
+          <Route path="/dishes/:dishId" element={<DishPage />} />
           <Route path="/tastes" element={<TastePage />} />
         </Route>
 
