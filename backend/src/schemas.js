@@ -41,3 +41,38 @@ export const loginSchema = z.object({
 });
 
 export const preferencesSchema = z.object({ tastes, allergies: allergenList });
+
+const NO_POINT = "Choose a point on the map";
+const pointSchema = z.object(
+  { lat: z.number(NO_POINT).min(-90, NO_POINT).max(90, NO_POINT), lng: z.number(NO_POINT).min(-180, NO_POINT).max(180, NO_POINT) },
+  NO_POINT,
+);
+
+export const restaurantSchema = z.object({
+  name: text("Name", 80),
+  address: text("Address", 200),
+  phone: text("Phone number", 20).regex(/^\+?[\d\s()-]{6,}$/, "Enter a valid phone number"),
+  openingHours: text("Opening hours", 120),
+  location: pointSchema,
+});
+
+export const dishSchema = z.object({
+  name: text("Name", 80),
+  description: text("Description", 500),
+  price: z.number("Enter a price").positive("The price must be more than 0").max(1_000_000, "The price is too high"),
+  ingredients: z
+    .array(text("Ingredient", 60), "Ingredients are missing")
+    .min(1, "Add at least one ingredient")
+    .max(50, "Add at most 50 ingredients"),
+  allergens: allergenList,
+  vegetarian: z.boolean("Say if the dish is vegetarian"),
+  tastes,
+});
+
+export const dishStatusSchema = z
+  .object({
+    available: z.boolean("available must be true or false"),
+    allergensConfirmed: z.boolean("allergensConfirmed must be true or false"),
+  })
+  .partial()
+  .refine((status) => Object.keys(status).length > 0, "Nothing to change");

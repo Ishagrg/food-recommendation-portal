@@ -21,18 +21,14 @@ export function Logo() {
   );
 }
 
-export function Field({ label, hint, id, ...props }) {
+export function Field({ label, hint, id, as: Tag = "input", ...props }) {
   return (
     <div>
       <label htmlFor={id} className="mb-1.5 block font-medium">
         {label}
       </label>
-      {props.as === "textarea" ? (
-        <textarea id={id} rows="3" {...props} as={undefined} className={`${inputStyle} py-3`} />
-      ) : (
-        <input id={id} {...props} className={inputStyle} />
-      )}
-      {hint && <p className="mt-1.5 text-sm text-muted">{hint}</p>}
+      <Tag id={id} aria-describedby={hint && `${id}-hint`} {...props} className={`${inputStyle} ${Tag === "textarea" ? "min-h-24 py-3" : ""}`} />
+      {hint && <p id={`${id}-hint`} className="mt-1.5 text-sm text-muted">{hint}</p>}
     </div>
   );
 }
@@ -66,15 +62,16 @@ export function EmptyState({ title, children }) {
   );
 }
 
-export function Switch({ checked, onChange, label, disabled }) {
+// name: what a screen reader says, if it should be different from the label
+export function Switch({ checked, onChange, label, name }) {
   return (
     <button
       type="button"
       role="switch"
       aria-checked={checked}
-      disabled={disabled}
+      aria-label={name}
       onClick={() => onChange(!checked)}
-      className="inline-flex min-h-11 items-center gap-2.5 disabled:opacity-50"
+      className="inline-flex min-h-11 items-center gap-2.5"
     >
       <span className={`flex h-7 w-12 shrink-0 items-center rounded-full border-2 border-ink px-0.5 transition-colors duration-150 ${checked ? "bg-ink" : "bg-card"}`}>
         <span className={`size-4.5 rounded-full transition-transform duration-150 ${checked ? "translate-x-5 bg-white" : "bg-ink"}`} />

@@ -3,6 +3,9 @@ import RequireRole from "./components/RequireRole.jsx";
 import { AuthProvider } from "./context/AuthContext.jsx";
 import LoginPage from "./pages/auth/LoginPage.jsx";
 import RegisterPage from "./pages/auth/RegisterPage.jsx";
+import DashboardPage from "./pages/restaurant/DashboardPage.jsx";
+import DishFormPage from "./pages/restaurant/DishFormPage.jsx";
+import ProfilePage from "./pages/restaurant/ProfilePage.jsx";
 import TastePage from "./pages/user/TastePage.jsx";
 
 export default function App() {
@@ -18,8 +21,10 @@ export default function App() {
         </Route>
 
         <Route element={<RequireRole role="restaurant" />}>
-          <Route path="/restaurant" element={<h1 className="p-8 text-5xl">Your dishes</h1>} />
-          <Route path="/restaurant/profile" element={<h1 className="p-8 text-5xl">Your restaurant</h1>} />
+          <Route path="/restaurant" element={<DashboardPage />} />
+          <Route path="/restaurant/profile" element={<ProfilePage />} />
+          <Route path="/restaurant/dishes/new" element={<DishFormPage key="new" />} />
+          <Route path="/restaurant/dishes/:dishId" element={<DishFormPage key="edit" />} />
         </Route>
 
         {/* The login page sends logged-in people to their own home page */}
