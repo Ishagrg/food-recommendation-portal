@@ -18,8 +18,8 @@ export const samplePhotos = {
     photoCredit: { text: "Gaurav Dhwaj Khadka, CC BY-SA 4.0, Wikimedia Commons", url: "https://commons.wikimedia.org/wiki/File:Aalu_Bodi_Tama_3.jpg" },
   },
   "Gundruk soup": {
-    photo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Gundruk_NP.jpg/960px-Gundruk_NP.jpg",
-    photoCredit: { text: "Krish Dulal, CC BY-SA 3.0, Wikimedia Commons", url: "https://commons.wikimedia.org/wiki/File:Gundruk_NP.jpg" },
+    photo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Gundruk_soup_at_Nepal_House_in_Baltimore.jpg/960px-Gundruk_soup_at_Nepal_House_in_Baltimore.jpg",
+    photoCredit: { text: "Ser Amantio di Nicolao, CC BY-SA 4.0, Wikimedia Commons", url: "https://commons.wikimedia.org/wiki/File:Gundruk_soup_at_Nepal_House_in_Baltimore.jpg" },
   },
   "Chicken momo": {
     photo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Momo_nepal.jpg/960px-Momo_nepal.jpg",
