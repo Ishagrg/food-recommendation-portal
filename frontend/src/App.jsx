@@ -6,6 +6,7 @@ import RegisterPage from "./pages/auth/RegisterPage.jsx";
 import DashboardPage from "./pages/restaurant/DashboardPage.jsx";
 import DishFormPage from "./pages/restaurant/DishFormPage.jsx";
 import ProfilePage from "./pages/restaurant/ProfilePage.jsx";
+import DiscoverPage from "./pages/user/DiscoverPage.jsx";
 import TastePage from "./pages/user/TastePage.jsx";
 
 export default function App() {
@@ -16,7 +17,7 @@ export default function App() {
         <Route path="/register" element={<RegisterPage />} />
 
         <Route element={<RequireRole role="user" />}>
-          <Route path="/discover" element={<h1 className="p-8 text-5xl">For you</h1>} />
+          <Route path="/discover" element={<DiscoverPage />} />
           <Route path="/tastes" element={<TastePage />} />
         </Route>
 

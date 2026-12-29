@@ -76,3 +76,23 @@ export const dishStatusSchema = z
   })
   .partial()
   .refine((status) => Object.keys(status).length > 0, "Nothing to change");
+
+// Everything in a web address is text, so "coerce" turns it into numbers first.
+export const searchSchema = z.object({
+  lat: z.coerce.number(NO_POINT).min(-90, NO_POINT).max(90, NO_POINT),
+  lng: z.coerce.number(NO_POINT).min(-180, NO_POINT).max(180, NO_POINT),
+  distance: z.coerce
+    .number("Choose a distance")
+    .min(0.5, "The distance must be at least 0.5 km")
+    .max(50, "The distance can be at most 50 km"),
+  maxPrice: z.coerce.number("The maximum price must be a number").positive("The maximum price must be more than 0").optional(),
+  vegetarian: z.enum(["true", "false"], "vegetarian must be true or false").default("false"),
+});
+
+export const ratingSchema = z.object({
+  stars: z
+    .number("Choose 1 to 5 stars")
+    .int("Choose 1 to 5 stars")
+    .min(1, "Choose 1 to 5 stars")
+    .max(5, "Choose 1 to 5 stars"),
+});

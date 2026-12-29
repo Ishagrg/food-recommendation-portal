@@ -19,6 +19,10 @@
 }
 
 @layer base {
+  html {
+    scrollbar-gutter: stable; /* the page does not jump when a scroll bar appears */
+  }
+
   body {
     @apply bg-ground font-body text-ink antialiased;
   }
@@ -52,6 +56,11 @@
   height: 44px; /* large enough to tap */
   background: transparent;
   cursor: pointer;
+}
+
+.taste-slider:focus-visible {
+  outline-offset: -4px;
+  border-radius: 12px;
 }
 
 .taste-slider::-webkit-slider-runnable-track {
@@ -95,4 +104,9 @@
   to {
     transform: scale(1.05) rotate(8deg);
   }
+}
+
+/* Leaflet has its own font. Use ours. */
+.leaflet-container {
+  font: inherit;
 }

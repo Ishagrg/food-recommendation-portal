@@ -1,6 +1,7 @@
 import "@fontsource-variable/bricolage-grotesque";
 import "@fontsource-variable/figtree";
-import "./index.css";
+import "leaflet/dist/leaflet.css";
+import "./index.css"; // last, so our styles win
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { BrowserRouter } from "react-router";
