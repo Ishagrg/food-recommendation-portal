@@ -1,4 +1,5 @@
-import { Link, NavLink } from "react-router";
+import { useEffect } from "react";
+import { Link, NavLink, useLocation } from "react-router";
 import { useAuth } from "../context/AuthContext.jsx";
 import { Logo } from "./ui.jsx";
 
@@ -16,6 +17,12 @@ const LINKS = {
 
 export default function Layout({ children }) {
   const { user, logout } = useAuth();
+  const { pathname } = useLocation();
+
+  // Start every page at the top.
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
 
   return (
     <div className="min-h-dvh pb-20 md:pb-0">

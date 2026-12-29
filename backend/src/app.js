@@ -3,6 +3,7 @@ import express from "express";
 import { errorHandler, notFound } from "./middleware/errors.js";
 import authRoutes from "./routes/auth.js";
 import myRestaurantRoutes from "./routes/myRestaurant.js";
+import userRoutes from "./routes/user.js";
 
 const app = express();
 
@@ -17,6 +18,7 @@ app.get("/api/health", (req, res) => res.json({ ok: true }));
 
 app.use("/api/auth", authRoutes);
 app.use("/api/my-restaurant", myRestaurantRoutes);
+app.use("/api", userRoutes);
 
 app.use(notFound);
 app.use(errorHandler);

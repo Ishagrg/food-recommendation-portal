@@ -9,13 +9,13 @@ export default function DishCard({ dish, featured = false }) {
   const taste = strongestTaste(dish.tastes);
 
   return (
-    <article className={`group relative overflow-hidden rounded-3xl bg-card ${featured ? "sm:col-span-2 lg:row-span-2" : ""}`}>
+    <article className={`group relative overflow-hidden rounded-3xl bg-card ${featured ? "flex flex-col sm:col-span-2 lg:row-span-2 lg:self-stretch" : ""}`}>
       <DishPhoto dish={dish} className="transition-opacity duration-200 group-hover:opacity-90" />
 
-      <div className={featured ? "p-5 lg:p-7" : "p-5"}>
+      <div className={featured ? "flex flex-1 flex-col justify-between p-5 lg:p-8" : "p-5"}>
         <div className="flex items-start justify-between gap-4">
           <div className="min-w-0">
-            <h2 className={featured ? "text-2xl lg:text-4xl" : "text-2xl"}>
+            <h2 className={featured ? "text-2xl lg:text-5xl" : "text-2xl"}>
               {/* The link covers the whole card, so the tap area is large */}
               <Link to={`/dishes/${dish._id}`} className="after:absolute after:inset-0 after:rounded-3xl">
                 {dish.name}
@@ -25,7 +25,7 @@ export default function DishCard({ dish, featured = false }) {
           </div>
 
           <div className="shrink-0 text-center">
-            <TasteShape tastes={dish.tastes} className={featured ? "size-16 lg:size-24" : "size-16"} />
+            <TasteShape tastes={dish.tastes} className={featured ? "size-16 lg:size-44" : "size-16"} />
             {taste && <p className="mt-0.5 text-sm text-muted">{taste}</p>}
           </div>
         </div>
