@@ -44,3 +44,55 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* The taste sliders */
+.taste-slider {
+  appearance: none;
+  width: 100%;
+  height: 44px; /* large enough to tap */
+  background: transparent;
+  cursor: pointer;
+}
+
+.taste-slider::-webkit-slider-runnable-track {
+  height: 10px;
+  border-radius: 5px;
+  background: linear-gradient(to right, var(--taste) var(--filled), var(--color-line) var(--filled));
+}
+
+.taste-slider::-moz-range-track {
+  height: 10px;
+  border-radius: 5px;
+  background: linear-gradient(to right, var(--taste) var(--filled), var(--color-line) var(--filled));
+}
+
+.taste-slider::-webkit-slider-thumb {
+  appearance: none;
+  width: 28px;
+  height: 28px;
+  margin-top: -9px;
+  border: 3px solid var(--color-ink);
+  border-radius: 50%;
+  background: var(--color-card);
+}
+
+.taste-slider::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border: 3px solid var(--color-ink);
+  border-radius: 50%;
+  background: var(--color-card);
+}
+
+.loading-shape {
+  animation: breathe 1.4s ease-in-out infinite alternate;
+}
+
+@keyframes breathe {
+  from {
+    transform: scale(0.8) rotate(-8deg);
+  }
+  to {
+    transform: scale(1.05) rotate(8deg);
+  }
+}
