@@ -11,5 +11,5 @@ for (const name of ["MONGODB_URI", "JWT_SECRET", "CLIENT_URL"]) {
 
 await connectDatabase(process.env.MONGODB_URI);
 
-const port = process.env.PORT || 4000;
+const port = process.env.PORT || 4100;
 app.listen(port, () => console.log(`Backend running on http://localhost:${port}`));
