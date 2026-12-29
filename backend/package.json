@@ -12,7 +12,8 @@
     "demo": "CLIENT_URL=http://localhost:5180 node scripts/demo.js",
     "seed": "node scripts/seed.js",
     "seed:remove": "node scripts/seed.js --remove",
-    "approve": "node scripts/approveRestaurant.js"
+    "approve": "node scripts/approveRestaurant.js",
+    "test": "node --test tests/*.test.js"
   },
   "dependencies": {
     "bcrypt": "^6.0.0",
