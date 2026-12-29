@@ -2,6 +2,7 @@ import cors from "cors";
 import express from "express";
 import { errorHandler, notFound } from "./middleware/errors.js";
 import authRoutes from "./routes/auth.js";
+import myRestaurantRoutes from "./routes/myRestaurant.js";
 
 const app = express();
 
@@ -15,6 +16,7 @@ app.use(express.json({ limit: "100kb" }));
 app.get("/api/health", (req, res) => res.json({ ok: true }));
 
 app.use("/api/auth", authRoutes);
+app.use("/api/my-restaurant", myRestaurantRoutes);
 
 app.use(notFound);
 app.use(errorHandler);
