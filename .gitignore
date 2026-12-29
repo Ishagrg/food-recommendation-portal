@@ -1,0 +1,15 @@
+# Installed packages and build output
+node_modules/
+dist/
+
+# Secrets: never commit these
+.env
+.env.*
+!.env.example
+
+# Computer and editor files
+.DS_Store
+.vscode/
+.idea/
+.claude/
+*.log

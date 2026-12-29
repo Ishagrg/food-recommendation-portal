@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+/* Our design settings. Tailwind makes classes from them, e.g. bg-ground. */
+@theme {
+  --font-heading: "Bricolage Grotesque Variable", sans-serif;
+  --font-body: "Figtree Variable", sans-serif;
+
+  --color-ground: #f7f8f5;
+  --color-card: #ffffff;
+  --color-ink: #1c1c1e;
+  --color-muted: #5b5d5a;
+  --color-line: #dfe1da;
+
+  /* Only for taste information, never as decoration */
+  --color-spicy: #e5383b;
+  --color-sweet: #f28ab2;
+  --color-salty: #2f6fde;
+  --color-sour: #b7d43a;
+}
+
+@layer base {
+  body {
+    @apply bg-ground font-body text-ink antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-heading font-semibold tracking-tight text-balance;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-ink);
+    outline-offset: 3px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
